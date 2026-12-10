@@ -629,25 +629,30 @@
 
   <script>
     const guests = {
-      duongtrunghieu: "Dương Trung Hiếu",
-      nguyenthituyetngan: "Nguyễn Thị Tuyết Ngân",
-      dodangnhattu: "Đỗ Đặng Nhật Tú",
-      nguyennhatquang: "Nguyễn Nhật Quang",
-      maithuynhung: "Mai Thùy Nhung",
-      thaihuutai: "Thái Hữu Tài",
-      lengocphuongduyen: "Lê Ngọc Phương Duyên",
-      nguyendinhanhtuan: "Nguyễn Đình Anh Tuấn",
-      vongocanhthu: "Võ Ngọc Anh Thư",
-      ngonhuthao: "Ngô Nhựt Hào",
-      leminhquan: "Lê Minh Quân",
-      truongminhnhut: "Trương Minh Nhựt",
-      huynhtram: "Huỳnh Trâm"
+      duongtrunghieu: "RMawxqFuZyBUcnVuZyBIaeG6v3U=",
+      nguyenthituyetngan: "Tmd1eeG7hW4gVGjhu4sgVHV54bq/dCBOZ8Oibg==",
+      dodangnhattu: "xJDhu5cgxJDhurduZyBOaOG6rXQgVMO6",
+      nguyennhatquang: "Tmd1eeG7hW4gTmjhuq10IFF1YW5n",
+      maithuynhung: "TWFpIFRow7l5IE5odW5n",
+      thaihuutai: "VGjDoWkgSOG7r3UgVMOgaQ==",
+      lengocphuongduyen: "TMOqIE5n4buNYyBQaMawxqFuZyBEdXnDqm4=",
+      nguyendinhanhtuan: "Tmd1eeG7hW4gxJDDrG5oIEFuaCBUdeG6pW4=",
+      vongocanhthu: "VsO1IE5n4buNYyBBbmggVGjGsA==",
+      ngonhuthao: "TmfDtCBOaOG7sXQgSMOgbw==",
+      leminhquan: "TMOqIE1pbmggUXXDom4=",
+      truongminhnhut: "VHLGsMahbmcgTWluaCBOaOG7sXQ=",
+      huynhtram: "SHXhu7NuaCBUcsOibQ=="
     };
+    function decodeGuest(encodedName) {
+      const bytes = Uint8Array.from(atob(encodedName), character => character.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
     const guestSlug = new URLSearchParams(window.location.search).get("to");
     const guestName = document.getElementById("guestName");
     if (guestSlug && guests[guestSlug]) {
-      guestName.textContent = guests[guestSlug];
-      document.title = "Thiệp mời tốt nghiệp | " + guests[guestSlug];
+      const name = decodeGuest(guests[guestSlug]);
+      guestName.textContent = name;
+      document.title = "Thiệp mời tốt nghiệp | " + name;
     }
   </script>
 </body>
